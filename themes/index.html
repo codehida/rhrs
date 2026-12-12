@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blogspot Themes — Hida (@noidea.blog)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+
+<meta name="theme-color" content="#F2EFE9">
+<script>
+try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||'light'}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#FCFCFA;
+  --fg:#2B333A;
+  --fg-soft:#566069;
+  --muted:#8B9298;
+  --surface:#FFFFFF;
+  --well:#F2EFE9;
+  --line-soft:rgba(43,51,58,.08);
+  --dash:rgba(43,51,58,.15);
+  --search-backdrop:rgba(252,252,250,.88);
+
+  /* Palette Extracted from "Ordinary Day" Illustration */
+  --c-camel:#C69D6B;
+  --c-camel-soft:#EFE2D0;
+  --c-pine:#556A5D;
+  --c-pine-soft:#DCE4DF;
+  --c-denim:#3B526B;
+  --c-denim-soft:#D8E0E8;
+  --c-bench:#B66957;
+  --c-bench-soft:#EEDAD5;
+  --c-sand:#E3DFD3;
+  --c-peach:#F3CEC2;
+
+  /* Dock & Buttons */
+  --dock-bg:rgba(43,51,58,.94);
+  --dock-fg:#FCFCFA;
+  --dock-soft:#AEB5BC;
+  --dock-active-bg:rgba(255,255,255,.12);
+  --dock-border:rgba(255,255,255,.08);
+
+  /* Gentle Diffused Shadows */
+  --shadow-xs:0 1px 2px rgba(43,51,58,.04), 0 4px 12px -4px rgba(43,51,58,.06);
+  --shadow-sm:0 2px 6px rgba(43,51,58,.05), 0 10px 24px -8px rgba(43,51,58,.09);
+  --shadow-md:0 6px 16px rgba(43,51,58,.07), 0 18px 34px -10px rgba(43,51,58,.14);
+
+  --display:"Fraunces",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+
+[data-theme=dark]{
+  --bg:#181B1E;
+  --fg:#ECEAE4;
+  --fg-soft:#B0B5BA;
+  --muted:#7D848B;
+  --surface:#212529;
+  --well:#282D32;
+  --line-soft:rgba(236,234,228,.08);
+  --dash:rgba(236,234,228,.14);
+  --search-backdrop:rgba(24,27,30,.88);
+
+  --dock-bg:rgba(33,37,41,.94);
+  --dock-fg:#ECEAE4;
+  --dock-soft:#9299A0;
+  --dock-active-bg:rgba(236,234,228,.1);
+  --dock-border:rgba(236,234,228,.08);
+
+  --shadow-xs:0 2px 8px rgba(0,0,0,.22);
+  --shadow-sm:0 6px 20px -4px rgba(0,0,0,.34);
+  --shadow-md:0 12px 28px -6px rgba(0,0,0,.46);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:400 1.02rem/1.68 var(--serif);
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  padding:46px 0 calc(112px + env(safe-area-inset-bottom));
+  min-height:100vh;
+  transition:background-color .25s ease,color .25s ease;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+::selection{background:var(--c-camel-soft);color:var(--fg)}
+:focus-visible{outline:2px solid var(--c-denim);outline-offset:3px}
+
+.wrap{max-width:610px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:.73rem;line-height:1.45}
+
+/* ---------- Soft Tactile Pills ---------- */
+.btn-subtle{
+  background:var(--well);
+  color:var(--fg);
+  border:none;
+  box-shadow:var(--shadow-xs);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.btn-subtle:hover{
+  background:var(--c-camel-soft);
+  color:#2B333A;
+  transform:translateY(-1.5px);
+  box-shadow:var(--shadow-sm);
+}
+[data-theme=dark] .btn-subtle:hover{
+  background:var(--c-camel);
+  color:#181B1E;
+}
+.btn-subtle:active{transform:translateY(0) scale(.97)}
+
+/* ---------- Floating Dock ---------- */
+.dock{
+  position:fixed;
+  z-index:50;
+  left:16px;
+  right:16px;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+}
+.dock-in{
+  position:relative;
+  z-index:1;
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:5px;
+  border-radius:999px;
+  background:var(--dock-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  filter:drop-shadow(0 10px 24px rgba(24,29,34,.24));
+  color:var(--dock-fg);
+  border:none;
+}
+.dock-in a,
+.dock-in button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:36px;
+  min-width:36px;
+  padding:0 11px;
+  border-radius:999px;
+  border:none;
+  background:transparent;
+  color:var(--dock-soft);
+  font-size:1.05rem;
+  cursor:pointer;
+  transition:transform .16s ease,background .18s ease,color .18s ease;
+}
+.dock-in .lbl{
+  display:none;
+  font:500 .72rem/1 var(--mono);
+}
+.dock-in a:hover,
+.dock-in button:hover{
+  background:var(--dock-active-bg);
+  color:var(--dock-fg);
+}
+.dock-in a:active,
+.dock-in button:active{transform:scale(.95)}
+.dock-in a[aria-current]{
+  background:var(--c-camel);
+  color:#1E2429;
+  font-weight:600;
+}
+.dock-in .sep{
+  width:1px;
+  height:15px;
+  background:rgba(255,255,255,.16);
+  margin:0 4px;
+}
+@media(min-width:700px){
+  body{padding-top:36px;padding-bottom:116px}
+  .dock-in a .lbl{display:inline}
+  .dock-in a{padding:0 13px 0 11px}
+}
+
+/* ---------- Page Header ---------- */
+.page-head{padding-top:4px}
+.crumb{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.7rem;
+  color:var(--fg-soft);
+  margin-bottom:18px;
+}
+.page-title{
+  font:600 1.65rem/1.25 var(--display);
+  font-variation-settings:"SOFT" 50;
+  letter-spacing:-.02em;
+  color:var(--fg);
+}
+.page-title b{
+  background:linear-gradient(180deg, transparent 56%, var(--c-camel-soft) 56%);
+  padding:0 5px;
+  border-radius:4px;
+}
+[data-theme=dark] .page-title b{
+  background:linear-gradient(180deg, transparent 58%, rgba(198,157,107,.32) 58%);
+}
+.page-desc{
+  margin-top:9px;
+  color:var(--fg-soft);
+  font-size:.98rem;
+  line-height:1.65;
+}
+
+.loved-row{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.loved-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:32px;
+  padding:0 13px;
+  border-radius:999px;
+  border:none;
+  background:var(--well);
+  color:var(--fg);
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:var(--shadow-xs);
+  transition:transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.loved-btn:hover{
+  background:var(--c-bench-soft);
+  color:#2B333A;
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-sm);
+}
+[data-theme=dark] .loved-btn:hover{
+  background:rgba(182,105,87,.28);
+  color:var(--fg);
+}
+.loved-btn.is-active{
+  background:var(--c-bench);
+  color:#F9FAF9;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ---------- Theme Search & Filters ---------- */
+.controls-box{
+  margin-top:22px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.theme-search-well{
+  padding:5px;
+  border-radius:999px;
+  background:var(--well);
+  box-shadow:var(--shadow-xs);
+}
+.theme-search-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  height:38px;
+  padding:0 8px 0 14px;
+  border-radius:999px;
+  background:var(--surface);
+}
+.theme-search-bar i{
+  font-size:1rem;
+  color:var(--fg-soft);
+  flex-shrink:0;
+}
+.theme-search-bar input{
+  flex:1;
+  min-width:0;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--fg);
+  font-size:.92rem;
+}
+.theme-search-bar input::placeholder{
+  color:var(--muted);
+}
+.clear-q-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:none;
+  background:var(--well);
+  color:var(--fg-soft);
+  font-size:.8rem;
+  cursor:pointer;
+}
+.clear-q-btn.is-visible{
+  display:inline-flex;
+}
+
+.filter-strip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.f-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:30px;
+  padding:0 11px;
+  border-radius:999px;
+  border:none;
+  background:var(--well);
+  color:var(--fg-soft);
+  font-family:var(--mono);
+  font-size:.69rem;
+  cursor:pointer;
+  box-shadow:var(--shadow-xs);
+  transition:transform .16s ease, background .16s ease, color .16s ease;
+}
+.f-pill:hover{
+  background:var(--c-camel-soft);
+  color:#2B333A;
+  transform:translateY(-1px);
+}
+[data-theme=dark] .f-pill:hover{
+  background:rgba(198,157,107,.24);
+  color:var(--fg);
+}
+.f-pill.is-active{
+  background:var(--c-denim);
+  color:#F9FAF9;
+  font-weight:500;
+}
+[data-theme=dark] .f-pill.is-active{
+  background:var(--c-camel);
+  color:#1A1D20;
+}
+
+.f-pill.is-label.is-active{
+  background:var(--c-pine);
+  color:#F9FAF9;
+}
+[data-theme=dark] .f-pill.is-label.is-active{
+  background:var(--c-pine-soft);
+  color:#181B1E;
+}
+
+.filter-divider{
+  display:inline-flex;
+  align-items:center;
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:.75rem;
+  padding:0 2px;
+  user-select:none;
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:22px;
+  margin-bottom:14px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line-soft);
+  font-size:.7rem;
+  letter-spacing:.05em;
+  color:var(--muted);
+}
+
+/* ---------- Themes Grid (2 Columns Mobile) ---------- */
+.themes-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  grid-template-columns:1fr;
+  gap:12px;
+  align-items:stretch;
+}
+@media(min-width:600px){
+  .themes-grid{
+    gap:16px;
+  }
+}
+
+.t-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  border-radius:18px;
+  background:var(--surface);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease;
+}
+.t-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-md);
+}
+
+.t-media{
+  position:relative;
+  aspect-ratio:16 / 9;
+  background:var(--well);
+  overflow:hidden;
+}
+.t-card-link{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.t-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .42s cubic-bezier(.2,.8,.2,1);
+}
+.t-card:hover .t-img{
+  transform:scale(1.04);
+}
+
+/* Fallback kertas bergaris + huruf besar jika tanpa gambar */
+.t-fallback{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background-color:var(--well);
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 13px,
+    var(--line-soft) 13px,
+    var(--line-soft) 14px
+  );
+  background-position:0 26px;
+  overflow:hidden;
+}
+.t-fallback::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:24px;
+  width:1px;
+  background:rgba(182,105,87,.22);
+}
+.t-fallback-letter{
+  position:relative;
+  z-index:1;
+  font:600 clamp(2.1rem, 7vw, 3.1rem)/1 var(--display);
+  color:var(--c-denim);
+  opacity:.85;
+  user-select:none;
+}
+[data-theme=dark] .t-fallback-letter{
+  color:var(--c-camel);
+}
+
+/* Pojok kiri atas: label kategori */
+.t-cat{
+  position:absolute;
+  top:8px;
+  left:8px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  /* gap:4px; */
+  padding:4px 8px;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--fg);
+  font-family:var(--mono);
+  font-size:.6rem;
+  font-weight:500;
+  box-shadow:var(--shadow-xs);
+  pointer-events:none;
+}
+.t-cat i{
+  font-size:.75rem;
+  color:var(--c-pine);
+}
+[data-theme=dark] .t-cat i{
+  color:var(--c-camel);
+}
+
+/* Pojok kanan atas: button love */
+.t-love{
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:29px;
+  height:29px;
+  border-radius:999px;
+  border:none;
+  background:var(--surface);
+  color:var(--fg-soft);
+  font-size:.9rem;
+  cursor:pointer;
+  box-shadow:var(--shadow-xs);
+  transition:transform .16s ease, background .16s ease, color .16s ease;
+}
+.t-love:hover{
+  transform:scale(1.08);
+  color:var(--c-bench);
+}
+.t-love:active{
+  transform:scale(.94);
+}
+.t-love.is-loved{
+  background:var(--c-bench);
+  color:#F9FAF9;
+}
+
+/* Isi bawah gambar */
+.t-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 12px 13px;
+}
+@media(min-width:600px){
+  .t-body{padding:13px 14px 14px}
+}
+
+.t-title{
+  font:600 .98rem/1.25 var(--display);
+  letter-spacing:-.015em;
+  color:var(--fg);
+}
+.t-title a:hover{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* Baris bawah: versi di kiri, buy + harga + demo eye di kanan */
+.t-foot{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+  padding-top:2px;
+}
+
+.t-versions{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+}
+.t-ver{
+  display:inline-block;
+  padding:2px 6px;
+  border-radius:6px;
+  background:var(--well);
+  color:var(--fg-soft);
+  font-family:var(--mono);
+  font-size:.58rem;
+  line-height:1.2;
+}
+
+.t-cta-group{
+  margin-left:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+.t-buy{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:27px;
+  padding:0 9px;
+  border-radius:999px;
+  background:var(--c-denim);
+  color:#F9FAF9;
+  font-family:var(--mono);
+  font-size:.63rem;
+  font-weight:500;
+  box-shadow:var(--shadow-xs);
+  transition:transform .16s ease, background .16s ease;
+}
+.t-buy:hover{
+  background:var(--c-pine);
+  transform:translateY(-1px);
+}
+[data-theme=dark] .t-buy{
+  background:var(--c-camel);
+  color:#1A1D20;
+}
+[data-theme=dark] .t-buy:hover{
+  background:#D6B282;
+}
+.t-buy .t-price{
+  opacity:.92;
+  padding-left:4px;
+  border-left:1px solid rgba(255,255,255,.28);
+}
+[data-theme=dark] .t-buy .t-price{
+  border-left-color:rgba(26,29,32,.25);
+}
+
+.t-demo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:27px;
+  height:27px;
+  border-radius:999px;
+  font-size:.88rem;
+}
+
+/* ---------- Empty State ---------- */
+.empty-box{
+  display:none;
+  text-align:center;
+  padding:30px 18px;
+  border-radius:18px;
+  background:var(--well);
+  border:1.5px dashed var(--dash);
+  color:var(--fg-soft);
+}
+.empty-box.is-visible{
+  display:block;
+}
+.empty-box p{
+  font-size:.93rem;
+  margin-bottom:12px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:46px;
+  padding-top:16px;
+  border-top:1px solid var(--line-soft);
+  color:var(--muted);
+  font-size:.7rem;
+}
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.footer-links a{
+  color:var(--muted);
+  transition:color .18s ease;
+}
+.footer-links a:hover{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.footer-dot{opacity:.55}
+.footer-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+/* ---------- Dock Search Overlay ---------- */
+.search{
+  position:fixed;inset:0;z-index:60;display:none;padding:16px;
+  background:var(--search-backdrop);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.search.open{display:block;animation:fade .16s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.s-in{max-width:500px;margin:12vh auto 0}
+.s-well{
+  padding:6px;
+  border-radius:999px;
+  background:var(--well);
+  box-shadow:var(--shadow-md);
+}
+.s-bar{
+  display:flex;align-items:center;gap:10px;
+  height:46px;padding:0 8px 0 16px;
+  border-radius:999px;
+  background:var(--surface);
+}
+.s-bar i{font-size:1.12rem;color:var(--fg-soft)}
+.s-bar input{
+  flex:1;min-width:0;height:100%;border:0;outline:0;background:none;
+  color:var(--fg);font:400 .98rem var(--serif);
+}
+.s-bar button{
+  display:grid;place-items:center;
+  width:32px;height:32px;
+  border-radius:50%;
+  cursor:pointer;font-size:.95rem;
+}
+.s-hint{margin-top:14px;padding-left:14px;color:var(--fg-soft)}
+.kbd{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.68rem}
+
+/* ---------- Fixed Dotted Canvas ---------- */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(43,51,58,.12) 1px, transparent 0);
+  background-size:20px 20px;
+  background-position:center top;
+}
+[data-theme=dark] body::before{
+  background-image:radial-gradient(rgba(236,234,228,.09) 1px, transparent 0);
+}
+
+/* ---------- Trailing Vine (Top-Right) ---------- */
+.vine-wrap{
+  position:fixed;
+  top:0;
+  right:0;
+  width:210px;
+  height:210px;
+  z-index:10;
+  pointer-events:none;
+  overflow:hidden;
+}
+.vine-strand{
+  position:absolute;
+  top:-30px;
+  right:-26px;
+  border-bottom:2px solid #556A5D;
+  border-left:2px solid #556A5D;
+  border-bottom-left-radius:100%;
+  transform-origin:top right;
+  animation:strand-sway 7.5s ease-in-out infinite;
+}
+.vine-leaf{
+  position:absolute;
+  width:15px;
+  height:15px;
+  border-radius:0 78% 0 78%;
+  background:#586E60;
+  box-shadow:0 3px 8px rgba(43,51,58,.1);
+  transform-origin:top right;
+  animation:leaf-breeze 4.8s ease-in-out infinite;
+}
+.vine-leaf.sage{background:#7A9D85;width:13px;height:13px}
+.vine-leaf.camel-bud{width:6px;height:6px;border-radius:50%;background:#C9A170}
+@keyframes strand-sway{
+  0%, 100%{transform:rotate(0deg)}
+  50%{transform:rotate(-1.6deg)}
+}
+@keyframes leaf-breeze{
+  0%, 100%{transform:rotate(var(--r, 0deg)) scale(1)}
+  50%{transform:rotate(calc(var(--r, 0deg) + 6deg)) scale(1.03)}
+}
+[data-theme=dark] .vine-wrap{opacity:.82}
+</style>
+</head>
+<body>
+
+<div class="vine-wrap" id="windowVine" aria-hidden="true"></div>
+
+<div class="dock" id="floatingDock">
+  <nav class="dock-in" aria-label="Main">
+    <a href="noidea.html" aria-label="Home">
+      <i class="ph ph-squares-four"></i>
+      <span class="lbl">home</span>
+    </a>
+    <a href="noidea-themes.html" aria-current="page" aria-label="Store">
+      <i class="ph ph-tote"></i>
+      <span class="lbl">store</span>
+    </a>
+    <a href="noidea-blog.html" aria-label="Blog">
+      <i class="ph ph-read-cv-logo"></i>
+      <span class="lbl">blog</span>
+    </a>
+    <a href="noidea-community.html" aria-label="Community">
+      <i class="ph ph-users-three"></i>
+      <span class="lbl">community</span>
+    </a>
+    <span class="sep"></span>
+    <button type="button" id="openSearch" aria-label="Search">
+      <i class="ph ph-magnifying-glass"></i>
+    </button>
+    <button type="button" id="theme" aria-label="Theme mode">
+      <i class="ph ph-sun"></i>
+    </button>
+  </nav>
+</div>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="s-in">
+    <div class="s-well">
+      <form class="s-bar" action="/search" method="get">
+        <i class="ph ph-magnifying-glass"></i>
+        <input id="q" name="q" type="text" placeholder="Search the blog..." autocomplete="off">
+        <button type="button" id="closeSearch" class="btn-subtle" aria-label="Close"><i class="ph ph-x"></i></button>
+      </form>
+    </div>
+    <p class="s-hint mono">Press <span class="kbd btn-subtle">Enter</span> to search &middot; <span class="kbd btn-subtle">Esc</span> to close</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="page-head">
+    <a class="crumb mono btn-subtle" href="noidea.html">
+      <i class="ph ph-arrow-left"></i>
+      <span>back to home</span>
+    </a>
+
+    <h1 class="page-title">Blogspot <b>Themes</b></h1>
+    <p class="page-desc">
+      Thoughtful, quiet, and readable layouts crafted for writers, personal journals, notes, and independent blogs on Blogspot.
+    </p>
+
+    <div class="loved-row">
+      <button type="button" class="loved-btn" id="lovedBtn" aria-pressed="false">
+        <i class="ph ph-heart" id="lovedBtnIcon"></i>
+        <span>loved</span>
+        <span id="lovedCount">(0)</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="controls-box">
+    <div class="theme-search-well">
+      <div class="theme-search-bar">
+        <i class="ph ph-magnifying-glass"></i>
+        <input id="themeSearch" type="search" placeholder="Search themes by name, label, or version..." autocomplete="off">
+        <button type="button" class="clear-q-btn" id="clearThemeSearch" aria-label="Clear theme search">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-strip" id="filterStrip" aria-label="Theme filters and labels">
+      <button type="button" class="f-pill is-active" data-filter="all">all</button>
+      <button type="button" class="f-pill" data-filter="free">free</button>
+      <button type="button" class="f-pill" data-filter="minimal">minimal</button>
+      <button type="button" class="f-pill" data-filter="pro">pro</button>
+      <button type="button" class="f-pill" data-filter="extended">extended</button>
+      <span class="filter-divider" aria-hidden="true">|</span>
+      <span id="labelPills" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;"></span>
+    </div>
+  </div>
+
+  <div class="section-head mono">
+    <span id="themeSectionLabel">ALL THEMES</span>
+    <span id="themeTotal">00</span>
+  </div>
+
+  <section class="themes-grid" id="themesGrid" aria-label="Themes list"></section>
+
+  <div class="empty-box" id="emptyBox">
+    <p id="emptyMsg">No matching themes found.</p>
+    <button type="button" class="f-pill is-active" id="resetAllBtn">reset filters</button>
+  </div>
+
+  <footer class="site-footer mono">
+    <div class="footer-meta">
+      <span>&copy; Hida, <span id="yr">2026</span>.</span>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="noidea-page.html">Privacy</a>
+        <span class="footer-dot" aria-hidden="true">&middot;</span>
+        <a href="noidea-terms.html">Terms</a>
+        <span class="footer-dot" aria-hidden="true">&middot;</span>
+        <a href="noidea-license.html">License</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* ==========================================================================
+   THEMES DATA
+   - image: kosongkan ("") untuk menampilkan tampilan kertas bergaris + huruf besar
+   - category: label di pojok kiri atas card
+   - versions: array berisi 'minimal', 'pro', 'extended'
+   - price: angka dollar (misal 14) atau 0 / null jika free
+   - buyUrl: link beli / get free
+   - demoUrl: link live demo (terpisah dari cardUrl)
+   - cardUrl: link halaman detail theme
+   - labels: array label untuk filter setelah divider "|"
+   ========================================================================== */
+var THEMES = [
+  {
+    id: "kertas-folio",
+    title: "Kertas Folio",
+    category: "editorial",
+    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+    versions: ["minimal", "pro", "extended"],
+    price: 14,
+    buyUrl: "#buy-kertas-folio",
+    demoUrl: "#demo-kertas-folio",
+    cardUrl: "#theme-kertas-folio",
+    labels: ["essay", "serif", "clean"]
+  },
+  {
+    id: "embun-note",
+    title: "Embun Note",
+    category: "journal",
+    image: "",
+    versions: ["minimal", "pro"],
+    price: 0,
+    buyUrl: "#free-embun-note",
+    demoUrl: "#demo-embun-note",
+    cardUrl: "#theme-embun-note",
+    labels: ["daily", "notes", "light"]
+  },
+  {
+    id: "meja-tulis",
+    title: "Meja Tulis",
+    category: "minimal",
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
+    versions: ["minimal", "extended"],
+    price: 12,
+    buyUrl: "#buy-meja-tulis",
+    demoUrl: "#demo-meja-tulis",
+    cardUrl: "#theme-meja-tulis",
+    labels: ["clean", "creator", "mono"]
+  },
+  {
+    id: "senja-press",
+    title: "Senja Press",
+    category: "magazine",
+    image: "",
+    versions: ["pro", "extended"],
+    price: 18,
+    buyUrl: "#buy-senja-press",
+    demoUrl: "#demo-senja-press",
+    cardUrl: "#theme-senja-press",
+    labels: ["editorial", "serif", "archive"]
+  },
+  {
+    id: "jendela-pagi",
+    title: "Jendela Pagi",
+    category: "personal",
+    image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80",
+    versions: ["minimal"],
+    price: 0,
+    buyUrl: "#free-jendela-pagi",
+    demoUrl: "#demo-jendela-pagi",
+    cardUrl: "#theme-jendela-pagi",
+    labels: ["daily", "light", "notes"]
+  },
+  {
+    id: "rak-arsip",
+    title: "Rak Arsip",
+    category: "archive",
+    image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80",
+    versions: ["minimal", "pro", "extended"],
+    price: 15,
+    buyUrl: "#buy-rak-arsip",
+    demoUrl: "#demo-rak-arsip",
+    cardUrl: "#theme-rak-arsip",
+    labels: ["archive", "mono", "essay"]
+  }
+];
+
+(function(){
+  var STORAGE_KEY = 'noidea_loved_themes_v1';
+  var activeFilter = 'all'; // 'all' | 'free' | 'minimal' | 'pro' | 'extended'
+  var activeLabel = '';
+  var onlyLoved = false;
+  var searchQuery = '';
+
+  var grid = document.getElementById('themesGrid');
+  var emptyBox = document.getElementById('emptyBox');
+  var emptyMsg = document.getElementById('emptyMsg');
+  var resetAllBtn = document.getElementById('resetAllBtn');
+  var sectionLabel = document.getElementById('themeSectionLabel');
+  var totalEl = document.getElementById('themeTotal');
+
+  var lovedBtn = document.getElementById('lovedBtn');
+  var lovedBtnIcon = document.getElementById('lovedBtnIcon');
+  var lovedCountEl = document.getElementById('lovedCount');
+
+  var searchInput = document.getElementById('themeSearch');
+  var clearSearchBtn = document.getElementById('clearThemeSearch');
+  var labelPillsWrap = document.getElementById('labelPills');
+  var mainFilterBtns = document.querySelectorAll('#filterStrip .f-pill[data-filter]');
+
+  function loadLoved(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    }catch(e){
+      return [];
+    }
+  }
+
+  function saveLoved(list){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }catch(e){}
+  }
+
+  var lovedIds = loadLoved();
+
+  function isLoved(id){
+    return lovedIds.indexOf(id) !== -1;
+  }
+
+  function toggleLove(id){
+    var idx = lovedIds.indexOf(id);
+    if(idx === -1){
+      lovedIds.push(id);
+    }else{
+      lovedIds.splice(idx, 1);
+    }
+    saveLoved(lovedIds);
+    renderThemes();
+  }
+
+  function getUniqueLabels(){
+    var set = [];
+    THEMES.forEach(function(t){
+      (t.labels || []).forEach(function(lbl){
+        if(set.indexOf(lbl) === -1) set.push(lbl);
+      });
+    });
+    return set;
+  }
+
+  function renderLabelPills(){
+    if(!labelPillsWrap) return;
+    labelPillsWrap.innerHTML = '';
+    getUniqueLabels().forEach(function(lbl){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'f-pill is-label' + (activeLabel === lbl ? ' is-active' : '');
+      btn.textContent = '#' + lbl;
+      btn.addEventListener('click', function(){
+        activeLabel = (activeLabel === lbl) ? '' : lbl;
+        renderLabelPills();
+        renderThemes();
+      });
+      labelPillsWrap.appendChild(btn);
+    });
+  }
+
+  function syncFilterButtons(){
+    mainFilterBtns.forEach(function(btn){
+      var f = btn.getAttribute('data-filter');
+      btn.classList.toggle('is-active', !onlyLoved && activeFilter === f);
+    });
+    lovedBtn.classList.toggle('is-active', onlyLoved);
+    lovedBtn.setAttribute('aria-pressed', String(onlyLoved));
+    lovedBtnIcon.className = onlyLoved ? 'ph-fill ph-heart' : 'ph ph-heart';
+    lovedCountEl.textContent = '(' + lovedIds.length + ')';
+    clearSearchBtn.classList.toggle('is-visible', searchQuery.length > 0);
+  }
+
+  function matchesFilter(theme){
+    if(onlyLoved && !isLoved(theme.id)) return false;
+
+    if(!onlyLoved){
+      if(activeFilter === 'free' && Number(theme.price) > 0) return false;
+      if(['minimal', 'pro', 'extended'].indexOf(activeFilter) !== -1){
+        if(!Array.isArray(theme.versions) || theme.versions.indexOf(activeFilter) === -1){
+          return false;
+        }
+      }
+    }
+
+    if(activeLabel){
+      if(!Array.isArray(theme.labels) || theme.labels.indexOf(activeLabel) === -1){
+        return false;
+      }
+    }
+
+    if(searchQuery){
+      var q = searchQuery.toLowerCase();
+      var hay = [
+        theme.title || '',
+        theme.category || '',
+        (theme.versions || []).join(' '),
+        (theme.labels || []).join(' '),
+        Number(theme.price) > 0 ? ('$' + theme.price) : 'free get free'
+      ].join(' ').toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+
+    return true;
+  }
+
+  function renderThemes(){
+    syncFilterButtons();
+
+    var list = THEMES.filter(matchesFilter);
+    totalEl.textContent = String(list.length).padStart(2, '0');
+
+    var labelParts = [];
+    if(onlyLoved) labelParts.push('LOVED');
+    else if(activeFilter !== 'all') labelParts.push(activeFilter.toUpperCase());
+    if(activeLabel) labelParts.push('#' + activeLabel.toUpperCase());
+    if(searchQuery) labelParts.push('"' + searchQuery + '"');
+    sectionLabel.textContent = labelParts.length ? labelParts.join(' · ') : 'ALL THEMES';
+
+    grid.innerHTML = '';
+
+    if(list.length === 0){
+      emptyBox.classList.add('is-visible');
+      emptyMsg.textContent = onlyLoved
+        ? 'Belum ada theme di daftar loved yang cocok dengan filter ini.'
+        : 'Tidak ada theme yang cocok dengan pencarian atau filter.';
+      return;
+    }
+
+    emptyBox.classList.remove('is-visible');
+
+    list.forEach(function(theme){
+      var loved = isLoved(theme.id);
+      var isFree = !theme.price || Number(theme.price) <= 0;
+
+      var card = document.createElement('article');
+      card.className = 't-card';
+
+      /* Media area: top-left category, top-right love, image or lined paper fallback */
+      var media = document.createElement('div');
+      media.className = 't-media';
+
+      var catBadge = document.createElement('span');
+      catBadge.className = 't-cat';
+      catBadge.innerHTML = '#<span>' + (theme.category || 'theme') + '</span>';
+      media.appendChild(catBadge);
+
+      var loveBtn = document.createElement('button');
+      loveBtn.type = 'button';
+      loveBtn.className = 't-love' + (loved ? ' is-loved' : '');
+      loveBtn.setAttribute('aria-pressed', String(loved));
+      loveBtn.setAttribute('aria-label', (loved ? 'Remove love ' : 'Love ') + theme.title);
+      loveBtn.innerHTML = '<i class="' + (loved ? 'ph-fill ph-heart' : 'ph ph-heart') + '"></i>';
+      loveBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        toggleLove(theme.id);
+      });
+      media.appendChild(loveBtn);
+
+      var mediaLink = document.createElement('a');
+      mediaLink.className = 't-card-link';
+      mediaLink.href = theme.cardUrl || '#';
+
+      if(theme.image && theme.image.trim()){
+        var img = document.createElement('img');
+        img.className = 't-img';
+        img.src = theme.image;
+        img.alt = theme.title;
+        img.loading = 'lazy';
+        mediaLink.appendChild(img);
+      }else{
+        var fb = document.createElement('div');
+        fb.className = 't-fallback';
+        var initial = (theme.title || 'T').trim().charAt(0).toUpperCase();
+        fb.innerHTML = '<span class="t-fallback-letter">' + initial + '</span>';
+        mediaLink.appendChild(fb);
+      }
+
+      media.appendChild(mediaLink);
+      card.appendChild(media);
+
+      /* Body: title + bottom row (versions left, buy/price + demo eye right) */
+      var body = document.createElement('div');
+      body.className = 't-body';
+
+      var titleEl = document.createElement('h2');
+      titleEl.className = 't-title';
+      var titleLink = document.createElement('a');
+      titleLink.href = theme.cardUrl || '#';
+      titleLink.textContent = theme.title;
+      titleEl.appendChild(titleLink);
+      body.appendChild(titleEl);
+
+      var foot = document.createElement('div');
+      foot.className = 't-foot';
+
+      var verWrap = document.createElement('div');
+      verWrap.className = 't-versions';
+      (theme.versions || []).forEach(function(v){
+        var vEl = document.createElement('span');
+        vEl.className = 't-ver';
+        vEl.textContent = v;
+        verWrap.appendChild(vEl);
+      });
+
+      var ctaGroup = document.createElement('div');
+      ctaGroup.className = 't-cta-group';
+
+      var buyLink = document.createElement('a');
+      buyLink.className = 't-buy';
+      buyLink.href = theme.buyUrl || '#';
+      if(isFree){
+        buyLink.textContent = 'get free';
+      }else{
+        buyLink.innerHTML = '<span>buy</span><span class="t-price">$' + theme.price + '</span>';
+      }
+
+      var demoLink = document.createElement('a');
+      demoLink.className = 't-demo btn-subtle';
+      demoLink.href = theme.demoUrl || '#';
+      demoLink.setAttribute('aria-label', 'Live demo ' + theme.title);
+      demoLink.title = 'Live demo';
+      demoLink.innerHTML = '<i class="ph ph-eye"></i>';
+
+      ctaGroup.appendChild(buyLink);
+      ctaGroup.appendChild(demoLink);
+
+      foot.appendChild(verWrap);
+      foot.appendChild(ctaGroup);
+      body.appendChild(foot);
+
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  mainFilterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      onlyLoved = false;
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      renderThemes();
+    });
+  });
+
+  lovedBtn.addEventListener('click', function(){
+    onlyLoved = !onlyLoved;
+    renderThemes();
+  });
+
+  searchInput.addEventListener('input', function(){
+    searchQuery = searchInput.value.trim();
+    renderThemes();
+  });
+
+  clearSearchBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    searchQuery = '';
+    renderThemes();
+    searchInput.focus();
+  });
+
+  resetAllBtn.addEventListener('click', function(){
+    activeFilter = 'all';
+    activeLabel = '';
+    onlyLoved = false;
+    searchQuery = '';
+    searchInput.value = '';
+    renderLabelPills();
+    renderThemes();
+  });
+
+  renderLabelPills();
+  renderThemes();
+})();
+
+/* ---------- Theme, Dock Search & Year ---------- */
+(function(){
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var root = document.documentElement, $ = function(s){ return document.querySelector(s); };
+  var ti = $('#theme i');
+  function sync(){ ti.className = 'ph ph-' + (root.dataset.theme === 'dark' ? 'moon' : 'sun'); }
+  sync();
+  $('#theme').addEventListener('click', function(){
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    metaTheme.setAttribute('content', root.dataset.theme === 'dark' ? '#181B1E' : '#F2EFE9');
+    try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
+    sync();
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+
+  var box = $('#search'), q = $('#q');
+  function open(){ box.classList.add('open'); setTimeout(function(){ q.focus(); }, 30); }
+  function close(){ box.classList.remove('open'); q.value = ''; }
+  $('#openSearch').addEventListener('click', open);
+  $('#closeSearch').addEventListener('click', close);
+  box.addEventListener('click', function(e){ if(e.target === box || e.target.classList.contains('s-in')) close(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') close();
+    var typing = /input|textarea/i.test(document.activeElement.tagName);
+    if((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')){ e.preventDefault(); open(); }
+  });
+})();
+
+/* ---------- Trailing Vine ---------- */
+(function(){
+  var wrap = document.getElementById('windowVine');
+  if(!wrap) return;
+
+  var strands = [
+    {
+      w: 175, h: 145, delay: '0s',
+      leaves: [
+        { x: 18, y: 68, r: -18, cls: '' },
+        { x: 38, y: 98, r: 42, cls: 'sage' },
+        { x: 64, y: 120, r: -12, cls: '' },
+        { x: 96, y: 134, r: 50, cls: 'sage' },
+        { x: 130, y: 141, r: -5, cls: '' },
+        { x: 112, y: 138, r: 0, cls: 'camel-bud' }
+      ]
+    },
+    {
+      w: 125, h: 185, delay: '-2.2s',
+      leaves: [
+        { x: 14, y: 82, r: 35, cls: 'sage' },
+        { x: 26, y: 118, r: -25, cls: '' },
+        { x: 46, y: 148, r: 40, cls: 'sage' },
+        { x: 74, y: 170, r: -15, cls: '' },
+        { x: 60, y: 162, r: 0, cls: 'camel-bud' }
+      ]
+    },
+    {
+      w: 205, h: 85, delay: '-4.1s',
+      leaves: [
+        { x: 52, y: 54, r: 38, cls: 'sage' },
+        { x: 95, y: 70, r: -15, cls: '' },
+        { x: 142, y: 79, r: 35, cls: 'sage' },
+        { x: 176, y: 82, r: -8, cls: '' }
+      ]
+    }
+  ];
+
+  strands.forEach(function(s){
+    var st = document.createElement('div');
+    st.className = 'vine-strand';
+    st.style.width = s.w + 'px';
+    st.style.height = s.h + 'px';
+    st.style.animationDelay = s.delay;
+
+    s.leaves.forEach(function(lf, idx){
+      var el = document.createElement('span');
+      el.className = 'vine-leaf' + (lf.cls ? ' ' + lf.cls : '');
+      el.style.left = lf.x + 'px';
+      el.style.top = lf.y + 'px';
+      el.style.setProperty('--r', lf.r + 'deg');
+      el.style.animationDelay = (-idx * 0.7) + 's';
+      st.appendChild(el);
+    });
+
+    wrap.appendChild(st);
+  });
+})();
+</script>
+
+</body>
+      </html>
